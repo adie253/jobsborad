@@ -122,4 +122,46 @@ All colors MUST be HSL.
   .text-foreground {
     color: hsl(var(--foreground));
   }
+
+  /* Animated hero button utilities */
+  .btn-animated-hero {
+    position: relative;
+    overflow: hidden;
+    background-image: var(--gradient-hero);
+    background-size: 200% 200%;
+    animation: gradientShift 6s linear infinite;
+    transition: var(--transition-smooth);
+  }
+
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Shine overlay that sweeps across the button on hover */
+  .btn-animated-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-150%) rotate(10deg);
+    pointer-events: none;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+    opacity: 0.95;
+    box-shadow: 10px 10px 10px -2px hsl(var(--primary-glow) / 0.3);
+
+  }
+
+  .btn-animated-hero:hover::after,
+  .btn-animated-hero.group:hover::after {
+    transform: translateX(150%) rotate(10deg);
+    transition-duration: 0.9s;
+  }
 }

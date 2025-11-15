@@ -4,6 +4,7 @@ import { Features } from "@/components/Features";
 import { Pricing } from "@/components/Pricing";
 import { Footer } from "@/components/Footer";
 import { PaymentDialog } from "@/components/PaymentDialog";
+import Navbar from "../components/ui/navbar";
 
 const Index = () => {
   const [showPayment, setShowPayment] = useState(false);
@@ -14,6 +15,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
+      <Navbar onLogin={() => alert("Login functionality coming soon!")} />
       <Hero onGetStarted={handleGetStarted} />
       <Features />
       <Pricing onPayment={handleGetStarted} />
